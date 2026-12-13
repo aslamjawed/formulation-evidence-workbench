@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Compare specialty chemical grades against documented lot evidence and prepare a lab trial brief.">
+<title>Formulation Evidence Workbench</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="shell mast"><a href="#overview" class="logo"><b aria-hidden="true">FE</b><span>Formulation Evidence<br><small>WORKBENCH</small></span></a>
+<div class="actions"><button id="load" class="button subtle" type="button">Import project</button><button id="save" class="button" type="button">Save project ↓</button></div><input id="import" type="file" accept=".json,application/json" hidden></div></header>
+<main class="shell" id="overview">
+<section class="hero">
+<div><p class="overline"><span class="beacon"></span> SPECIALTY CHEMICAL R&D</p><h1 id="title">Silicone defoamer substitution</h1><p id="application">Waterborne industrial formulation</p></div>
+<div class="hero-note"><div id="dataset">SYNTHETIC CASE</div><p>Review the evidence before advancing a candidate to a lab trial.</p><button class="button light" type="button" id="reset">Reset demo</button></div>
+</section>
+<div class="summary" id="summary" aria-live="polite"></div>
+<nav aria-label="Workbench views" class="nav">
+<button type="button" data-view="compare" aria-current="page">Comparison</button>
+<button type="button" data-view="evidence">Evidence register</button>
+<button type="button" data-view="trial">Trial brief</button>
+</nav>
+<p id="message" role="status" class="message" hidden></p>
+<section class="panel" id="compare">
+<div class="section-title"><div><p class="overline">SCREENING MATRIX</p><h2>Grade comparison</h2></div><div class="actions"><button id="settings" class="button" type="button">Edit case</button><button id="csv" class="button primary" type="button">Export CSV ↓</button></div></div>
+<div id="matrix" class="table-wrap"></div>
+<p class="fine">Gates use reviewed, single-value CoA or lab records with the selected lot and matching method. Cost per kg active uses that same active-content basis.</p>
+</section>
+<section class="panel" id="evidence" hidden>
+<div class="section-title"><div><p class="overline">SOURCE TRACEABILITY</p><h2>Evidence register</h2></div><button id="add" class="button primary" type="button">+ Add evidence</button></div>
+<div class="filters"><label>Grade<select id="grade-filter"></select></label><label>Source type<select id="type-filter"></select></label></div>
+<div id="sources" class="sources"></div>
+</section>
+<section class="panel" id="trial" hidden>
+<div class="section-title"><div><p class="overline">LAB HANDOFF</p><h2>Trial brief</h2></div><button id="brief-export" class="button primary" type="button">Download brief ↓</button></div>
+<label class="choose">Candidate<select id="trial-grade"></select></label><div id="plan"></div>
+<div class="review"><div class="section-title"><div><p class="overline">GROK WORKFLOW</p><h2>Review packet</h2></div><button id="make-prompt" class="button" type="button">Generate prompt</button></div>
+<p>Prepare a prompt for an optional manual Grok review. The packet includes grade IDs, numeric evidence, and screening states. Review it before sharing. This app makes no AI API calls.</p>
+<div id="prompt-box" hidden><label>Prompt<textarea id="prompt" rows="8" readonly></textarea></label><button id="copy" class="button" type="button">Copy prompt</button></div></div>
+</section>
+<dialog id="dialog"><form id="editor"><div class="section-title"><h2 id="dialog-title"></h2><button id="close" type="button" class="button subtle" aria-label="Close editor">✕</button></div>
+<div id="editor-fields"></div><p id="editor-error" role="alert" class="message" hidden></p>
+<div class="dialog-actions"><button id="remove" class="button danger" type="button" hidden>Remove evidence</button><button type="submit" class="button primary">Save changes</button></div></form></dialog>
+<footer><b>Formulation Evidence Workbench</b><span>Browser-only workspace · Project files preserve your edits</span></footer>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
